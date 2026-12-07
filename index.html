@@ -77,7 +77,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="load" id="load">Laen andmeid…</div>
 <div class="ui top" id="places"></div>
 <div class="ui legend" id="legend">
- <div class="yr"><select id="mode" aria-label="Vaade"><option value="dots">Täpid: 1 täpp = 1 inimene</option><option value="pies">Sektorringid</option><option value="bars">Tulpdiagrammid</option><option value="share">Ühe rühma osakaal</option><option value="div">Rahvuste segunemine</option><option value="change">Muutus 2021–2026</option><option value="hex">Kuusnurgad</option></select></div>
+ <div class="yr"><select id="mode" aria-label="Vaade"><option value="dots">Täpid: 1 täpp = 1 inimene</option><option value="pies">Sektorringid</option><option value="share">Ühe rühma osakaal</option><option value="div">Rahvuste segunemine</option><option value="change">Muutus 2021–2026</option></select></div>
  <div class="yr" id="grpRow" style="display:none"><select id="grp" aria-label="Rühm"></select></div>
  <div class="yr"><button id="y21" aria-pressed="true">2021 loendus</button><button id="y26" aria-pressed="false">2026 hinnang</button></div>
  <div id="cats"></div><div class="ramp" id="ramp" style="display:none"></div>
@@ -93,7 +93,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h2>Miks?</h2>
 <p>See on taaslooming kaardist <a href="https://www.stat24.ee/2015/10/rahvuste-paiknemine-eestis/">„Rahvuste paiknemine Eestis“</a>, mis ilmus 2015. aastal Statistikaameti blogis stat24. Algne kaart näitas 2011. aasta rahvaloenduse põhjal, kus elavad eestlased, venelased ja teised rahvused, nii et iga elanik oli üks täpp oma kodumajas. Algne interaktiivne leht ei tööta enam, seepärast on see kaart tehtud uuesti ja uuemate andmetega.</p>
 <p>Kujundus järgib originaali: Kaarti saab suumida tänavate tasemele, liikuda linnade vahel ülemiste nuppudega ning hiirega ruudule osutades näha selle rahvuste jaotust.</p>
-<p>Lisaks täppidele saab vaadete menüüst valida sektorringid, tulpdiagrammid, ühe rühma osakaalu, rahvuste segunemise, muutuse 2021–2026 ja kuusnurgad.</p>
+<p>Lisaks täppidele saab vaadete menüüst valida sektorringid, ühe rühma osakaalu, rahvuste segunemise ja muutuse 2021–2026.</p>
 <h2 style="margin-top:28px">Andmete täpsus</h2>
 <p>Rahvaloenduse ruutandmed on avalikud 1×1 km ruutudena ning neis on rahvaarv, sugu ja vanus. Rahvus on avalikult kättesaadav asula ja omavalitsuse tasandil. Algne 2015. aasta kaart kasutas 2011. aasta rahvusandmeid 1 km ruutude kaupa Statistikaameti kaardirakendusest, mis suleti 2023. aastal. Seetõttu on siinne rahvusjaotus ruudu tasemel hinnang: näiteks ühe asula kõik ruudud saavad sama rahvuste segu.</p>
 </div>
@@ -104,11 +104,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <li><b>Rahvus ruudus:</b> eestlaste osa tuleb asulast, kuhu ruut kuulub (RL21004). Venelased, muud ja teadmata jaotatakse linnaosa, linna või ülejäänud valla järgi (RL21429). Muud rahvused jagatakse edasi ukrainlasteks, valgevenelasteks, soomlasteks ja teisteks maakonna, Tallinna või Tartu koosseisu järgi (RV0222U, 1.1.2022).</li>
 <li><b>Täpi asukoht:</b> iga täpp on paigutatud juhuslikku kohta mõnes samas ruudus asuvas elu- või ühiskondlikus hoones. Suurem ja kõrgem maja saab rohkem täppe (pind × korruste arv). Hooned on Maa- ja Ruumiameti ETAK-ist, kust pärinevad ka OpenStreetMapi Eesti hooned.</li>
 <li><b>Sektorringid:</b> teine vaade näitab rahvuste osakaale ringdiagrammidena. Ringi pindala vastab elanike arvule. Eemalt vaadates on üks ring omavalitsuse kohta, sisse suumides asula või linnaosa kohta. Ringe on nende tegelikust keskpunktist veidi nihutatud, et need üksteist ei kataks.</li>
-<li><b>Tulpdiagrammid:</b> samad üksused ja paigutus nagu sektorringidel. Iga tulp on 100% ja selle pindala vastab elanike arvule.</li>
 <li><b>Ühe rühma osakaal:</b> iga 1 km ruut on värvitud valitud rühma osakaalu järgi. Väiksemate rühmade jaoks on skaala tundlikum (kuni 20%).</li>
 <li><b>Rahvuste segunemine:</b> Gini-Simpsoni indeks ehk tõenäosus, et kaks juhuslikult valitud elanikku samast ruudust on eri rahvusest. Rahvus teadmata on arvutusest välja jäetud.</li>
 <li><b>Muutus 2021–2026:</b> 2026. aasta hinnangu ja 2021. aasta loenduse vahe 1 km ruudus. See põhineb omavalitsuse ja maakonna muutusel, mitte ruudu tasemel loendusel.</li>
-<li><b>Kuusnurgad:</b> 1 km ruudud on koondatud kuusnurkadeks, mille suurus (1–16 km) sõltub suumist. Ring kuusnurgas näitab rahvuste jaotust ja selle suurus elanike arvu.</li>
 <li><b>2026 hinnang:</b> iga ruudu rahvaarv muutub nii palju, kui muutus tema omavalitsuse rahvaarv 2022–2026 (RV0240). Rahvuste osakaalud muutuvad maakonna, Tallinna või Tartu muutuse järgi (RV0222U). Lisatäpid pannakse samade majade juurde. Ruudu tasemel on see hinnang, mitte loendus.</li>
 </ul>
 <p class="small">Ruudu kohta on rahvuste jaotus hinnang. Kogu Eesti peale on 2021. aasta kaardil eestlasi umbes 1 protsendipunkti rohkem kui loenduses. Asulate arve on Statistikaamet konfidentsiaalsuse kaitseks kergelt moonutanud.</p>
