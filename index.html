@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahvuste paiknemine Eestis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rahulik, ajakirjanduslik kaardigraafika nagu 2015. aasta stat24 projekt
+   IDEA: hele hallis toonis linnakaart, kus iga elanik on üks täpp oma kodumaja sees
+   PICTURE: täislaiuses kaart hoonetesse paigutatud täppidega, õhukeses kirjas linna nimi nurgas
+   COLOUR and TYPE: hall maa ja vesi, valged teed; eestlased sinine, venelased punane, muud roheline, teadmata lilla; Open Sans 300/600
+   LAYOUT: lühike sissejuhatus ja arvud, kaart kogu laiuses, all andmete täpsus, meetod ja allikad */
+:root{color-scheme:light;--bg:#fff;--ink:#2b2f33;--mute:#6b7177;--line:#e1e3e5;--panel:#f6f7f8;
+--est:#377eb8;--rus:#e41a1c;--oth:#4daf4a;--unk:#984ea3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:300;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+a{color:#245f96}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:70ch;margin:12px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:18px}
+.kpi b{display:block;font-weight:600;font-size:clamp(20px,2.4vw,28px);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.mapbox{position:relative;height:min(80vh,880px);min-height:460px;background:#cfd1d3;border-block:1px solid var(--line);touch-action:none;user-select:none}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.mapbox canvas.drag{cursor:grabbing}
+.title{position:absolute;left:clamp(14px,3vw,36px);top:64px;font-weight:300;font-size:clamp(24px,3.4vw,40px);letter-spacing:.04em;color:#55595e;pointer-events:none;text-transform:uppercase}
+.ui{position:absolute;display:flex;flex-wrap:wrap;gap:6px}
+.top{left:12px;top:12px;right:12px}
+.zoom{right:12px;bottom:12px;flex-direction:column}
+button{font:600 13px "Open Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid #d3d6d9;border-radius:6px;min-height:38px;padding:0 12px;cursor:pointer}
+button:hover{border-color:#9aa1a8}button:focus-visible{outline:2px solid #245f96;outline-offset:2px}
+button[aria-pressed=true]{background:#2b2f33;color:#fff;border-color:#2b2f33}
+.zoom button{width:44px;height:44px;padding:0;font-size:20px;font-weight:400}
+.legend{left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid #d3d6d9;border-radius:8px;padding:8px;flex-direction:column;gap:1px;max-width:calc(100% - 90px);width:250px}
+.legend label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:30px;padding:0 6px;cursor:pointer;border-radius:5px}
+.legend label:hover{background:#f0f1f2}
+.legend input{width:16px;height:16px;margin:0;accent-color:#2b2f33}
+.legend i{width:11px;height:11px;border-radius:50%;flex:none}
+.legend em{font-style:normal;color:var(--mute);margin-left:auto;padding-left:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yr{display:flex;gap:4px;margin-bottom:4px}.yr button{flex:1;min-height:34px}
+.note{font-size:12px;color:var(--mute);padding:4px 6px 0;line-height:1.35}
+.tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.97);border:1px solid #cfd3d7;box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.4;max-width:260px;display:none;z-index:3}
+.tip b{font-size:14px}.tip .r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#55595e;font-size:15px;pointer-events:none}
+.scale{position:absolute;right:68px;bottom:16px;font-size:12px;color:#55595e;border-bottom:2px solid #55595e;text-align:center;pointer-events:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,44px)}
+.cols p,.cols li{max-width:70ch}
+.verdict{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:400}
+.small{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.legend{bottom:64px;width:auto}.zoom{flex-direction:row}.scale{display:none}.title{top:110px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Rahvuste paiknemine Eestis</h1>
+<p class="lede">Iga täpp on üks inimene ja asub mõnes tema elukoha 1×1 km ruudus olevas elumajas, nagu 2015. aasta stat24 kaardil. Andmed on 2021. aasta rahvaloendusest. Lisakihina saab vaadata 2026. aasta hinnangut, mis arvestab hilisemaid muutusi omavalitsuste ja maakondade kaupa.</p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="mapbox" id="mapbox" aria-label="Rahvuste punktikaart">
+<canvas id="cv"></canvas>
+<div class="title" id="ttl"></div>
+<div class="load" id="load">Laen andmeid…</div>
+<div class="ui top" id="places"></div>
+<div class="ui legend" id="legend">
+ <div class="yr"><button id="y21" aria-pressed="true">2021 loendus</button><button id="y26" aria-pressed="false">2026 hinnang</button></div>
+ <div id="cats"></div>
+ <div class="note" id="ynote"></div>
+</div>
+<div class="ui zoom"><button id="zin" aria-label="Suurenda">+</button><button id="zout" aria-label="Vähenda">−</button></div>
+<div class="scale" id="scale"></div>
+<div class="tip" id="tip"></div>
+</section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>Miks?</h2>
+<p>See on taaslooming kaardist <a href="https://www.stat24.ee/2015/10/rahvuste-paiknemine-eestis/">„Rahvuste paiknemine Eestis“</a>, mis ilmus 2015. aastal Statistikaameti blogis stat24. Algne kaart näitas 2011. aasta rahvaloenduse põhjal, kus elavad eestlased, venelased ja teised rahvused, nii et iga elanik oli üks täpp oma kodumajas. Algne interaktiivne leht ei tööta enam, seepärast on see kaart tehtud uuesti ja uuemate andmetega.</p>
+<p>Kujundus järgib originaali: Kaarti saab suumida tänavate tasemele, liikuda linnade vahel ülemiste nuppudega ning hiirega ruudule osutades näha selle rahvuste jaotust.</p>
+<h2 style="margin-top:28px">Andmete täpsus</h2>
+<p>Rahvaloenduse ruutandmed on avalikud 1×1 km ruutudena ning neis on rahvaarv, sugu ja vanus. Rahvus on avalikult kättesaadav asula ja omavalitsuse tasandil. Algne 2015. aasta kaart kasutas 2011. aasta rahvusandmeid 1 km ruutude kaupa Statistikaameti kaardirakendusest, mis suleti 2023. aastal. Seetõttu on siinne rahvusjaotus ruudu tasemel hinnang: näiteks ühe asula kõik ruudud saavad sama rahvuste segu.</p>
+</div>
+<div>
+<h2>Kuidas kaart on tehtud</h2>
+<ul>
+<li><b>Rahvaarv ruudus:</b> 2021. aasta rahvaloenduse 1×1 km ruudud. Alla 4 elanikuga ruudud on avaldatud kui „−4“ ja neis on kaardil 2 täppi.</li>
+<li><b>Rahvus ruudus:</b> eestlaste osa tuleb asulast, kuhu ruut kuulub (RL21004). Venelased, muud ja teadmata jaotatakse linnaosa, linna või ülejäänud valla järgi (RL21429).</li>
+<li><b>Täpi asukoht:</b> iga täpp on paigutatud juhuslikku kohta mõnes samas ruudus asuvas elu- või ühiskondlikus hoones. Suurem ja kõrgem maja saab rohkem täppe (pind × korruste arv). Hooned on Maa- ja Ruumiameti ETAK-ist, kust pärinevad ka OpenStreetMapi Eesti hooned.</li>
+<li><b>2026 hinnang:</b> iga ruudu rahvaarv muutub nii palju, kui muutus tema omavalitsuse rahvaarv 2022–2026 (RV0240). Rahvuste osakaalud muutuvad maakonna, Tallinna või Tartu muutuse järgi (RV0222U). Lisatäpid pannakse samade majade juurde. Ruudu tasemel on see hinnang, mitte loendus.</li>
+</ul>
+<p class="small">Ruudu kohta on rahvuste jaotus hinnang. Kogu Eesti peale on 2021. aasta kaardil eestlasi umbes 1 protsendipunkti rohkem kui loenduses. Asulate arve on Statistikaamet konfidentsiaalsuse kaitseks kergelt moonutanud.</p>
+<p class="small">Allikad: <a href="https://andmed.stat.ee/et/stat/rahvaloendus__rel2021">andmed.stat.ee</a>, <a href="https://storymaps.arcgis.com/stories/0c3f940a39454a5396432d666e79006e">Statistikaameti rahvaloenduse kaardilugu</a>, <a href="https://stat.ee/en/find-statistics/spatial-data">stat.ee ruumiandmed</a>, Maa- ja Ruumiamet ETAK (hooned, teed, veekogud). Eeskuju: stat24.ee, 2015.</p>
+</div>
+</div></section>
+
+<script>
+{
+const COLS=[[55,126,184],[228,26,28],[77,175,74],[152,78,163]];
+const NAMES=['Eestlased','Venelased','Muud rahvused','Rahvus teadmata'];
+const HEX=['var(--est)','var(--rus)','var(--oth)','var(--unk)'];
+const PLACES=[['Eesti',553,6496,390,'eesti'],['Tallinn',544,6588,17,'tallinn'],['Tartu',659.6,6474.3,9,'tartu'],['Narva',737.6,6589.4,7,'narva'],['Ida-Virumaa',705,6584,80,'ida-virumaa'],['Pärnu',529.3,6472,9,'parnu']];
+const OX=300000,OY=6300000;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),box=$('mapbox'),tip=$('tip'),load=$('load'),ctx=cv.getContext('2d');
+let cells,meta,bm,D21,D26,cur,year=2021,on=[1,1,1,1],W=0,H=0,dpr=1,view={cx:553000,cy:6496000,mpp:300},layers={},grid=new Map(),landPath;
+const fmt=n=>Math.round(n).toLocaleString('et-EE');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+
+async function get(u,label,type){const r=await fetch(u);if(!r.ok)throw new Error(u);const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;prog[label]=got;showProg();}
+  const b=await new Blob(ch).arrayBuffer();if(type==='png'){const bmp=await createImageBitmap(new Blob([b],{type:'image/png'}),{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const o=new Uint8Array(c.width*c.height*3);for(let i=0,j=0;j<o.length;i+=4){o[j++]=d[i];o[j++]=d[i+1];o[j++]=d[i+2];}return o;}
+  return JSON.parse(new TextDecoder().decode(b));}
+const prog={};function showProg(){const mb=Object.values(prog).reduce((a,b)=>a+b,0)/1048576;load.textContent=`Laen andmeid… ${mb.toFixed(1).replace('.',',')} MB / ~14 MB`;}
+
+function decodeDots(bin){const N=cells.reduce((s,q)=>s+q[3]+q[4]+q[5]+q[6],0),x=new Float32Array(N),y=new Float32Array(N),c=new Uint8Array(N),start=new Uint32Array(cells.length+1);let k=0;
+  cells.forEach((cl,i)=>{start[i]=k;const n=cl[3]+cl[4]+cl[5]+cl[6],bx=cl[0]*1000-500-OX,by=cl[1]*1000-500-OY;
+    for(let q=0;q<n;q++,k++){const v=(bin[3*k]<<16)|(bin[3*k+1]<<8)|bin[3*k+2];x[k]=bx+(v>>>13);y[k]=by+((v>>>2)&2047);c[k]=v&3;}});
+  start[cells.length]=k;return {x,y,c,start,count:cells.map(cl=>[cl[3],cl[4],cl[5],cl[6]])};}
+
+function build2026(){const Y=meta.y2026,X=[],YY=[],C=[],start=new Uint32Array(cells.length+1),count=[];let k=0;
+  const xs=[],ys=[],cs=[];
+  cells.forEach((cl,i)=>{start[i]=k;const a=D21.start[i],b=D21.start[i+1],n=b-a;const kv=Y.kov[meta.asula[cl[7]][3]]||[1,'00'];const f=Y.reg[kv[1]]||[1,1,1,1];
+    if(!n){count.push([0,0,0,0]);return;}
+    const w=[0,1,2,3].map(j=>cl[3+j]*f[j]),sw=w.reduce((p,q)=>p+q,0)||1,T=Math.round(n*kv[0]);
+    const raw=w.map(v=>v/sw*T),fl=raw.map(Math.floor);let rem=T-fl.reduce((p,q)=>p+q,0);raw.map((v,j)=>[v-fl[j],j]).sort((p,q)=>q[0]-p[0]).slice(0,rem).forEach(([,j])=>fl[j]++);
+    count.push(fl);const r=rng(i*31+7),have=[0,0,0,0];
+    for(let d=a;d<b;d++){const ct=D21.c[d];if(have[ct]<fl[ct]){have[ct]++;xs.push(D21.x[d]);ys.push(D21.y[d]);cs.push(ct);k++;}}
+    for(let j=0;j<4;j++)for(;have[j]<fl[j];have[j]++){const d=a+((r()*n)|0);xs.push(D21.x[d]+(r()-.5)*3);ys.push(D21.y[d]+(r()-.5)*3);cs.push(j);k++;}
+  });start[cells.length]=k;
+  // mix colours within each cell so late categories do not sit on top
+  const x=new Float32Array(xs),y=new Float32Array(ys),c=new Uint8Array(cs);
+  for(let i=0;i<cells.length;i++){const a=start[i],b=start[i+1],r=rng(i+99);for(let p=b-1;p>a;p--){const q=a+((r()*(p-a+1))|0);let t=x[p];x[p]=x[q];x[q]=t;t=y[p];y[p]=y[q];y[q]=t;t=c[p];c[p]=c[q];c[q]=t;}}
+  return {x,y,c,start,count};}
+
+function bucketize(list,closed){const B=new Map();for(const e of list){let x=e[0],y=e[1];const key=Math.floor(x/20000)+'_'+Math.floor(y/20000);let p=B.get(key);if(!p){p=new Path2D();B.set(key,p);}
+  p.moveTo(x-OX,y-OY);for(let i=2;i<e.length;i+=2){x+=e[i];y+=e[i+1];p.lineTo(x-OX,y-OY);}if(closed)p.closePath();}return B;}
+function buildBase(){landPath=new Path2D();for(const e of bm.land){let x=e[0],y=e[1];landPath.moveTo(x-OX,y-OY);for(let i=2;i<e.length;i+=2){x+=e[i];y+=e[i+1];landPath.lineTo(x-OX,y-OY);}landPath.closePath();}
+  layers={water:bucketize(bm.lake.concat(bm.riverA),true),river:bucketize(bm.river),street:bucketize(bm.street),sec:bucketize(bm.sec),major:bucketize(bm.major)};}
+
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr|0;cv.height=H*dpr|0;draw();}
+let raf=0;function draw(){if(!raf)raf=requestAnimationFrame(render);}
+function visKeys(){const hw=W/2*view.mpp,hh=H/2*view.mpp,x0=Math.floor((view.cx-hw)/20000),x1=Math.floor((view.cx+hw)/20000),y0=Math.floor((view.cy-hh)/20000),y1=Math.floor((view.cy+hh)/20000);const k=[];for(let i=x0;i<=x1;i++)for(let j=y0;j<=y1;j++)k.push(i+'_'+j);return k;}
+function render(){raf=0;if(!cur)return;const w=cv.width,h=cv.height,mpp=view.mpp,k=dpr/mpp;
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#cfd1d3';ctx.fillRect(0,0,w,h);
+  ctx.setTransform(k,0,0,-k,w/2-(view.cx-OX)*k,h/2+(view.cy-OY)*k);ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.fillStyle='#f0f0ef';ctx.fill(landPath,'nonzero');
+  const keys=visKeys(),lw=px=>px*dpr/k;
+  ctx.fillStyle='#cfd1d3';for(const kk of keys){const p=layers.water.get(kk);if(p)ctx.fill(p,'evenodd');}
+  ctx.strokeStyle='#cfd1d3';ctx.lineWidth=lw(Math.max(.8,Math.min(5,12/mpp)));for(const kk of keys){const p=layers.river.get(kk);if(p)ctx.stroke(p);}
+  ctx.strokeStyle='#ffffff';
+  if(mpp<30){ctx.lineWidth=lw(Math.max(.7,Math.min(4,9/mpp)));for(const kk of keys){const p=layers.street.get(kk);if(p)ctx.stroke(p);}}
+  if(mpp<160){ctx.lineWidth=lw(Math.max(.8,Math.min(5,14/mpp)));for(const kk of keys){const p=layers.sec.get(kk);if(p)ctx.stroke(p);}}
+  ctx.lineWidth=lw(Math.max(1.1,Math.min(8,26/mpp)));for(const kk of keys){const p=layers.major.get(kk);if(p)ctx.stroke(p);}
+  ctx.setTransform(1,0,0,1,0,0);
+  // dots
+  const img=ctx.getImageData(0,0,w,h),px=img.data;
+  const sz=mpp<1.2?4:mpp<3?3:mpp<9?2:1,a=Math.min(.95,Math.max(.22,Math.sqrt(10/mpp))),ia=1-a,off=(sz/2)|0;
+  const ox=w/2-(view.cx-OX)*k,oy=h/2+(view.cy-OY)*k,hw=W/2*mpp+600,hh=H/2*mpp+600;
+  const {x,y,c,start}=cur;
+  for(let i=0;i<cells.length;i++){const cl=cells[i],cx=cl[0]*1000+500,cy=cl[1]*1000+500;if(Math.abs(cx-view.cx)>hw||Math.abs(cy-view.cy)>hh)continue;
+    for(let d=start[i],e=start[i+1];d<e;d++){const ct=c[d];if(!on[ct])continue;const X=((x[d]*k+ox)|0)-off,Y=((oy-y[d]*k)|0)-off;if(X<0||Y<0||X>w-sz||Y>h-sz)continue;
+      const col=COLS[ct];for(let yy=0;yy<sz;yy++){let p=((Y+yy)*w+X)*4;for(let xx=0;xx<sz;xx++,p+=4){px[p]=px[p]*ia+col[0]*a;px[p+1]=px[p+1]*ia+col[1]*a;px[p+2]=px[p+2]*ia+col[2]*a;}}}}
+  ctx.putImageData(img,0,0);
+  // labels
+  ctx.font=`${400} ${12*dpr}px "Open Sans",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3*dpr;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.fillStyle='#5a5f64';
+  for(const p of bm.places){const big=p[1]==='linn'&&p[2]>=12000,town=p[1]==='linn',show=big?mpp<420:town?mpp<110:mpp<22;if(!show)continue;
+    if(p[0]==='Tallinn'&&mpp<25)continue;const X=w/2+(p[3]-view.cx)*k,Y=h/2-(p[4]-view.cy)*k;if(X<0||Y<0||X>w||Y>h)continue;
+    const t=(big?p[0].replace(' linn',''):p[0].replace(/ (linn|alevik|alev|küla)$/,'')).toUpperCase();ctx.strokeText(t,X,Y);ctx.fillText(t,X,Y);}
+  const nice=[50,100,250,500,1000,2000,5000,10000,20000,50000,100000];let m=nice.find(v=>v/mpp>=70)||100000;$('scale').style.width=(m/mpp)+'px';$('scale').textContent=m>=1000?m/1000+' km':m+' m';
+}
+
+function zoomAt(f,sx,sy){const x=view.cx+(sx-W/2)*view.mpp,y=view.cy-(sy-H/2)*view.mpp;view.mpp=Math.min(900,Math.max(.5,view.mpp*f));view.cx=x-(sx-W/2)*view.mpp;view.cy=y+(sy-H/2)*view.mpp;$('ttl').textContent='';draw();}
+function fly(p){view={cx:p[1]*1000,cy:p[2]*1000,mpp:Math.max(p[3]*1000/W,p[3]*650/H)};$('ttl').textContent=p[4]==='eesti'?'':p[0];draw();}
+const fromHash=()=>fly(PLACES.find(q=>'#'+q[4]===location.hash)||PLACES[0]);
+
+function cellAt(sx,sy){const x=view.cx+(sx-W/2)*view.mpp,y=view.cy-(sy-H/2)*view.mpp;const i=grid.get(Math.floor(x/1000)*10000+Math.floor(y/1000));return i===undefined?null:i;}
+function showTip(i,sx,sy){if(i===null){tip.style.display='none';return;}const c=cells[i],as=meta.asula[c[7]],kov=meta.kov[as[3]]||'',ct=cur.count[i],t=ct.reduce((a,b)=>a+b,0);
+  let h=`<b>${esc(as[0])}</b><br><span style="color:var(--mute)">${esc(kov)} · 1 km ruut</span><div class="r" style="margin-top:6px"><span>${year===2021?'Elanikke 2021':'Hinnang 2026'}</span><span>${year===2021&&c[2]<0?'alla 4':fmt(t)}</span></div>`;
+  for(let j=0;j<4;j++)if(ct[j])h+=`<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${HEX[j]};margin-right:6px"></i>${NAMES[j]}</span><span>~${fmt(ct[j])} (${Math.round(ct[j]/t*100)}%)</span></div>`;
+  if(as[1])h+=`<div style="margin-top:6px;color:var(--mute)">Asulas 2021: ${fmt(as[1])} elanikku, eestlasi ${Math.round(as[2]/as[1]*100)}%</div>`;
+  tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-8,sx+14)+'px';tip.style.top=Math.max(8,Math.min(H-th-8,sy+14))+'px';}
+
+const ptrs=new Map();let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0;cv.classList.add('drag');if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);}});
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);
+  if(!p){if(e.pointerType==='mouse'&&cur)showTip(cellAt(e.offsetX,e.offsetY),e.offsetX,e.offsetY);return;}
+  if(ptrs.size===2){ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomAt(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=9;return;}
+  const dx=e.offsetX-p[0],dy=e.offsetY-p[1];moved+=Math.abs(dx)+Math.abs(dy);view.cx-=dx*view.mpp;view.cy+=dy*view.mpp;ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);tip.style.display='none';if(moved>6)$('ttl').textContent='';draw();});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0;if(!ptrs.size)cv.classList.remove('drag');if(moved<6&&e.type==='pointerup'&&cur)showTip(cellAt(e.offsetX,e.offsetY),e.offsetX,e.offsetY);};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(e.deltaY*.0015),e.offsetX,e.offsetY);},{passive:false});
+$('zin').onclick=()=>zoomAt(1/1.6,W/2,H/2);$('zout').onclick=()=>zoomAt(1.6,W/2,H/2);
+
+function setYear(y){year=y;if(y===2026&&!D26)D26=build2026();cur=y===2026?D26:D21;$('y21').setAttribute('aria-pressed',y===2021);$('y26').setAttribute('aria-pressed',y===2026);
+  const tot=[0,0,0,0];for(const c of cur.count)for(let j=0;j<4;j++)tot[j]+=c[j];const T=tot.reduce((a,b)=>a+b,0);
+  $('cats').innerHTML=NAMES.map((n,i)=>`<label><input type="checkbox" ${on[i]?'checked':''} data-i="${i}"><i style="background:${HEX[i]}"></i>${n}<em>${fmt(tot[i])}</em></label>`).join('');
+  $('cats').querySelectorAll('input').forEach(el=>el.onchange=()=>{on[+el.dataset.i]=el.checked?1:0;draw();});
+  const N=meta.y2026.national,uk=meta.y2026.ukr['00'];
+  $('ynote').textContent=y===2021?'31.12.2021 rahvaloendus, 1 punkt = 1 inimene.':`Hinnang 1.1.2026 seisuga. Ukrainlasi on Eestis ${fmt(uk[0])} asemel ${fmt(uk[1])}, kaardil on nad rühmas „muud“.`;
+  $('kpis').innerHTML=`<div class="kpi"><b>${fmt(T)}</b><span>${y===2021?'elanikku 2021':'elanikku 2026 (hinnang)'}</span></div>`+tot.map((v,i)=>`<div class="kpi"><b>${(v/T*100).toFixed(1).replace('.',',')}%</b><span><i style="background:${HEX[i]}"></i>${NAMES[i].toLowerCase()}</span></div>`).join('');
+  draw();}
+$('y21').onclick=()=>setYear(2021);$('y26').onclick=()=>{load.style.display='grid';load.textContent='Arvutan 2026. aasta hinnangut…';setTimeout(()=>{setYear(2026);load.style.display='none';},30);};
+
+(async()=>{
+  try{let bin;const pc=get('cells.json','c');const pd=get('dots.png','d','png');[cells,meta,bm]=await Promise.all([pc,get('meta.json','m'),get('basemap.json','b')]);bin=await pd;
+    load.textContent='Paigutan täppe…';await new Promise(r=>setTimeout(r,20));
+    D21=decodeDots(bin);cells.forEach((c,i)=>grid.set(c[0]*10000+c[1],i));buildBase();
+  }catch(err){load.textContent='Andmete laadimine ebaõnnestus.';return;}
+  $('places').innerHTML=PLACES.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+  $('places').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=PLACES[+b.dataset.i];if(location.hash==='#'+p[4])fly(p);else location.hash=p[4];});
+  window.addEventListener('hashchange',fromHash);
+  load.style.display='none';W=box.clientWidth;H=box.clientHeight;setYear(2021);fromHash();
+  const ro=new ResizeObserver(resize);ro.observe(box);
+})();
+}
+</script>
+</body>
+</html>
