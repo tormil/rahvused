@@ -128,9 +128,9 @@ Eesti olemasolevad hooned, millel on vähemalt üks eluotstarve (EHR kasutamise 
 
 # Mitteelamute hoonealused (data/mitteelamud.ndjson.gz)
 
-Sama allikas. Valik: EHR-iga seotud ( olemas), , ühelgi otstarbel pole 11-algusega koodi ja hoonealune on vähemalt 15 m².
+Sama allikas. Valik: EHR-iga seotud (`ehr_gid` olemas), `seisund = 'Olemas'`, ühelgi otstarbel pole 11-algusega koodi ja hoonealune on vähemalt 15 m².
 
-Väljad:  EHR kood,  peamine otstarve (),  välisrõngas nagu elamute failis.
+Väljad: `k` EHR kood, `o` peamine otstarve (`kaos_kood_peamine`), `p` välisrõngas nagu elamute failis.
 
 - Hooneid (ridu): **192269**, erinevaid EHR koode: 192269
 - Alla 15 m² tõttu välja jäetud: 1017
