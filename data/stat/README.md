@@ -38,3 +38,17 @@ Kontrollid:
 - RV0222U „Maakond teadmata“ on 2022 ja 2026 kõigis rahvustes 0; maakondade summa = Kogu Eesti.
 - RL21428 (asustuspiirkonna tabel) annab „Rahvus teadmata“ 6 727, RL21429 annab 6 711. Muud kogusummad ühtivad. Erinevus (16) on tõenäoliselt konfidentsiaalsuse hajutamisest, ei ole kontrollitud.
 - KOV-i tasemel rahvuse tabelit seisuga 1.1.2026 andmebaasis ei leidnud (otsitud kaustadest `rahvastik` ja `rahvaloendus`; RV0241 lõpeb 2017). Rahvuse jaotus 2026 on olemas ainult maakonniti + Tallinn + Tartu linn (RV0222U).
+
+## 2021 ruutkaart haldusüksustega (`grid2021_ehak.csv`)
+
+Allikas: Statistikaameti ArcGIS Online teenus `REL2000_2011_2021_GRID1000_EHAK`,
+https://services9.arcgis.com/abFYITcoo97rbVgG/arcgis/rest/services/REL2000_2011_2021_GRID1000_EHAK/FeatureServer/0
+(alla laaditud 2026-12-08, kõik atribuudid, ilma geomeetriata).
+
+- 45 668 rida = 45 668 erinevat ruutu (`GRD_INSPIR`). **Üks rida ruudu kohta**: haldusüksuste piiri ületavad ruudud ei ole tükeldatud, iga ruut on omistatud ühele asustusüksusele (`AKOOD`/`ANIMI`), omavalitsusele (`OKOOD`/`ONIMI`) ja maakonnale (`MKOOD`/`MNIMI`).
+- 20 914 ruudus on 2021 rahvaarv ≠ 0 (sama arv mis `cells.json`-is). 4 619 erinevat asustusüksust, 79 KOV-i, 15 maakonda.
+- `TOTAL2000`, `TOTAL2011`, `TOTAL2021`: rahvaarv; `-4` tähendab 1–3 elanikku (2021: 6 450 sellist ruutu). Positiivsete väärtuste summa 2021: 1 319 686; loenduse kogusumma 1 331 824, seega 1–3 elanikuga ruutudes on kokku 12 138 inimest (keskmiselt 1,88 ruudu kohta).
+- `MUUT00_21`, `MUUT11_21`: muutus inimestes; `PROT00_21`, `PROT11_21`: muutus protsentides.
+- `TYYP`: asustusüksuse liik (EHAK), `LINNALISUS`: asustuspiirkond, väärtused L, M, V (L = linnaline; M ja V tähendus selles kihis kontrollimata, Statistikaameti tabelites kasutatakse mõlemat järjekorda).
+- `Shape__Area`, `Shape__Length` on Web Mercatori (EPSG:3857) ühikutes, mitte tegelikud m²/m.
+- Rahvust selles kihis ei ole.
