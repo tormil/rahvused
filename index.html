@@ -7,24 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: rahulik, ajakirjanduslik kaardigraafika nagu 2015. aasta stat24 projekt
-   IDEA: hele hallis toonis linnakaart, kus iga elanik on üks täpp oma kodumaja sees
-   PICTURE: täislaiuses kaart hoonetesse paigutatud täppidega, õhukeses kirjas linna nimi nurgas
-   COLOUR and TYPE: hall maa ja vesi, valged teed; eestlased sinine, venelased punane, muud roheline, teadmata lilla; Open Sans 300/600
-   LAYOUT: lühike sissejuhatus ja arvud, kaart kogu laiuses, all andmete täpsus, meetod ja allikad */
 :root{color-scheme:light;--bg:#fff;--ink:#2b2f33;--mute:#6b7177;--line:#e1e3e5;--panel:#f6f7f8;
 --est:#377eb8;--rus:#e41a1c;--ukr:#ff7f00;--bel:#a65628;--fin:#17a2b8;--oth:#4daf4a;--unk:#984ea3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-weight:300;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.52 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:300;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(20px,2.3vw,26px);margin-bottom:10px}
 a{color:#245f96}
-.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.band{padding:clamp(20px,3vw,38px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mute);max-width:70ch;margin:12px 0 0}
-.kpis{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:18px}
-.kpi b{display:block;font-weight:600;font-size:clamp(20px,2.4vw,28px);line-height:1.15;font-variant-numeric:tabular-nums}
-.kpi span{color:var(--mute);font-size:14px}
+.lede{color:var(--mute);max-width:74ch;margin:10px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px}
+.kpi b{display:block;font-weight:600;font-size:clamp(20px,2.4vw,27px);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:13.5px}
 .kpi i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .mapbox{position:relative;height:min(80vh,880px);min-height:460px;background:#cfd1d3;border-block:1px solid var(--line);touch-action:none;user-select:none}
 .mapbox canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
@@ -33,45 +28,45 @@ a{color:#245f96}
 .ui{position:absolute;display:flex;flex-wrap:wrap;gap:6px}
 .top{left:12px;top:12px;right:12px}
 .zoom{right:12px;bottom:12px;flex-direction:column}
-button{font:600 13px "Open Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid #d3d6d9;border-radius:6px;min-height:38px;padding:0 12px;cursor:pointer}
+button{font:600 13px/1 "Open Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid #d3d6d9;border-radius:6px;min-height:38px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 button:hover{border-color:#9aa1a8}button:focus-visible{outline:2px solid #245f96;outline-offset:2px}
 button[aria-pressed=true]{background:#2b2f33;color:#fff;border-color:#2b2f33}
-.zoom button{width:44px;height:44px;padding:0;font-size:20px;font-weight:400}
-.legend{left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid #d3d6d9;border-radius:8px;padding:8px;flex-direction:column;gap:1px;max-width:calc(100% - 90px);width:250px}
-.legend label{display:flex;align-items:center;gap:8px;font-size:14px;min-height:30px;padding:0 6px;cursor:pointer;border-radius:5px}
+.zoom button{width:44px;height:44px;padding:0;font-size:20px;font-weight:400;line-height:1}
+.legend{left:12px;bottom:12px;background:rgba(255,255,255,.95);border:1px solid #d3d6d9;border-radius:8px;padding:8px;flex-direction:column;gap:0;max-width:calc(100% - 90px);width:262px}
+.legend label{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.2;min-height:29px;padding:0 4px;cursor:pointer;border-radius:5px}
 .legend label:hover{background:#f0f1f2}
-.legend input{width:16px;height:16px;margin:0;accent-color:#2b2f33}
-.legend i{width:11px;height:11px;border-radius:50%;flex:none}
+.legend input{width:15px;height:15px;margin:0;flex:none;accent-color:#2b2f33}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none}
 .legend em{font-style:normal;color:var(--mute);margin-left:auto;padding-left:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.legend select{font:600 13px "Open Sans",sans-serif;width:100%;min-height:34px;border:1px solid #d3d6d9;border-radius:6px;padding:0 8px;background:#fff;color:var(--ink)}
-.ramp{display:flex;flex-direction:column;gap:2px;padding:4px 6px;font-size:13px}.ramp div{display:flex;align-items:center;gap:8px}.ramp b{width:22px;height:13px;flex:none;border:1px solid rgba(0,0,0,.08)}
- .legT{width:100%;min-height:34px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.selW{position:relative;height:34px;border:1px solid #d3d6d9;border-radius:6px;background:#fff;padding:0 10px;align-items:center;justify-content:space-between;cursor:pointer}
+.selW:hover{border-color:#9aa1a8}.selW:focus-within{outline:2px solid #245f96;outline-offset:2px}
+.selLbl{font:600 13px/1 "Open Sans",sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.selW svg,.legT svg{width:10px;height:6px;flex:none;color:#55595e;transition:transform .15s}
+.selW select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit;margin:0}
+.ramp{display:flex;flex-direction:column;gap:3px;padding:4px 4px 2px;font-size:13px;line-height:1.25}.ramp div{display:flex;align-items:center;gap:8px}.ramp b{width:20px;height:12px;flex:none;border:1px solid rgba(0,0,0,.1);border-radius:2px}
+.legT{width:100%;height:34px;min-height:34px;padding:0 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.legend.closed .legT svg{transform:rotate(-90deg)}
 .legend.closed #legBody{display:none}.legend.closed .legT{margin-bottom:0}
-.sz{display:flex;align-items:center;gap:8px;font-size:13px;padding:2px 6px 4px}.sz input{flex:1;accent-color:#2b2f33}
+.sz{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.2;padding:5px 4px 2px}.sz input{flex:1;margin:0;accent-color:#2b2f33}
 .tri{display:flex;justify-content:center;padding:4px 0}.tri canvas{position:static;width:200px;height:182px;cursor:default}
-.yr{display:flex;gap:4px;margin-bottom:4px}.yr button{flex:1;min-height:34px}
-.note{font-size:12px;color:var(--mute);padding:4px 6px 0;line-height:1.35}
-.tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.97);border:1px solid #cfd3d7;box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.4;max-width:260px;display:none;z-index:3}
+.yr{display:flex;gap:5px;margin-bottom:5px}.yr button{flex:1;height:34px;min-height:34px;padding:0 8px;white-space:nowrap}
+.note{font-size:12px;color:var(--mute);padding:4px 4px 0;line-height:1.35}
+.tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.97);border:1px solid #cfd3d7;box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.4;max-width:268px;display:none;z-index:3}
 .tip b{font-size:14px}.tip .r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#55595e;font-size:15px;pointer-events:none}
 .scale{position:absolute;right:68px;bottom:16px;font-size:12px;color:#55595e;border-bottom:2px solid #55595e;text-align:center;pointer-events:none}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,44px)}
-.cols p,.cols li{max-width:70ch}
-.verdict{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:400}
-.small{font-size:13px;color:var(--mute)}
-.scroll{overflow-x:auto}
-@media(max-width:600px){.legend{bottom:64px;width:auto;max-width:calc(100% - 24px)}#legBody{max-height:52vh;overflow:auto}#cats{display:grid;grid-template-columns:1fr 1fr}.legend em{display:none}.legend label{min-height:26px;font-size:13px}.ui.top button{min-height:32px;padding:0 9px;font-size:12px}.title{font-size:22px}.zoom{flex-direction:row}.scale{display:none}.title{top:110px}
-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.cols{display:grid;grid-template-columns:minmax(260px,1fr) minmax(380px,1.85fr);gap:clamp(20px,3vw,44px);align-items:start}
+.cols p{max-width:52ch}
+.cols ul{margin:0;padding-left:18px}.cols li{margin-bottom:5px}.cols li:last-child{margin-bottom:0}
+.small{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.legend{bottom:64px;width:auto;max-width:calc(100% - 24px)}#legBody{max-height:52vh;overflow:auto}#cats{display:grid;grid-template-columns:1fr 1fr}.legend em{display:none}.legend label{min-height:26px;font-size:13px}.ui.top button{min-height:32px;padding:0 9px;font-size:12px}.title{font-size:22px;top:110px}.zoom{flex-direction:row}.scale{display:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band"><div class="wrap">
 <h1>Rahvuste paiknemine Eestis</h1>
-<p class="lede">Iga täpp on üks inimene ja asub mõnes tema elukoha 1×1 km ruudus olevas elumajas, nagu 2015. aasta stat24 kaardil. Andmed on 2021. aasta rahvaloendusest. Teise kihina saab vaadata seisu 1. jaanuaril 2026.</p>
+<p class="lede">Iga täpp on üks Eesti alaline elanik oma 1x1 km elukoharuudu elumajas — 2015. aasta <a href="https://www.stat24.ee/2015/10/rahvuste-paiknemine-eestis/">stat24 kaardi</a> taaslooming 2021. aasta rahvaloenduse ja 2026. aasta hinnanguga.</p>
 <div class="kpis" id="kpis"></div>
 </div></header>
 
@@ -81,11 +76,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="load" id="load">Laen andmeid…</div>
 <div class="ui top" id="places"></div>
 <div class="ui legend" id="legend">
- <button class="legT" id="legT" aria-expanded="true"><span>Vaade ja legend</span><span id="legArrow">▾</span></button>
+ <button class="legT" id="legT" aria-expanded="true"><span>Vaade ja legend</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  <div id="legBody">
- <div class="yr"><select id="mode" aria-label="Vaade"><option value="dots">Täpid: 1 täpp = 1 inimene</option><option value="pies">Sektorringid</option><option value="tri">Kolme rühma segu</option><option value="share">Ühe rühma osakaal</option><option value="div">Rahvuste segunemine</option><option value="change">Muutus 2021–2026</option></select></div>
- <div class="yr" id="grpRow" style="display:none"><select id="grp" aria-label="Rühm"></select></div>
- <div class="yr"><button id="y21" aria-pressed="true">2021 loendus</button><button id="y26" aria-pressed="false">1.1.2026</button></div>
+ <div class="yr selW"><span class="selLbl" id="modeLbl">Täpid: 1 täpp = 1 inimene</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="mode" aria-label="Vaade"><option value="dots">Täpid: 1 täpp = 1 inimene</option><option value="pies">Sektorringid</option><option value="tri">Kolme rühma segu</option><option value="share">Ühe rühma osakaal</option><option value="div">Rahvuste segunemine</option><option value="change">Muutus 2021–2026</option></select></div>
+ <div class="yr selW" id="grpRow" style="display:none"><span class="selLbl" id="grpLbl"></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="grp" aria-label="Rühm"></select></div>
+ <div class="yr"><button id="y21" aria-pressed="true">2021 loendus</button><button id="y26" aria-pressed="false">2026 hinnang</button></div>
  <div id="cats"></div><div class="ramp" id="ramp" style="display:none"></div>
  <div class="sz" id="szRow"><span>Täpi suurus</span><input type="range" id="dotsz" min="1" max="5" step="1" value="1" aria-label="Täpi suurus"></div>
  <div class="note" id="ynote"></div>
@@ -99,28 +94,23 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band"><div class="wrap cols">
 <div>
 <h2>Miks?</h2>
-<p>See on taaslooming kaardist <a href="https://www.stat24.ee/2015/10/rahvuste-paiknemine-eestis/">„Rahvuste paiknemine Eestis“</a>, mis ilmus 2015. aastal Statistikaameti blogis stat24. Algne kaart näitas 2011. aasta rahvaloenduse põhjal, kus elavad eestlased, venelased ja teised rahvused, nii et iga elanik oli üks täpp oma kodumajas. Algne interaktiivne leht ei tööta enam, seepärast on see kaart tehtud uuesti ja uuemate andmetega.</p>
-<p>Kujundus järgib originaali: Kaarti saab suumida tänavate tasemele, liikuda linnade vahel ülemiste nuppudega ning hiirega ruudule osutades näha selle rahvuste jaotust.</p>
-<p>Täppide suurust saab legendi liuguriga suurendada, et väiksemad asulad paremini välja paistaksid. Ruudu kohta näidatakse ka kogu valla jaotust. Lisaks täppidele saab vaadete menüüst valida sektorringid, kolme rühma segu, ühe rühma osakaalu, rahvuste segunemise ja muutuse 2021–2026.</p>
-<h2 style="margin-top:28px">Andmete täpsus</h2>
-<p>Rahvaloenduse ruutandmed on avalikud 1×1 km ruutudena ning neis on rahvaarv, sugu ja vanus. Rahvus on avalikult kättesaadav asula ja omavalitsuse tasandil. Algne 2015. aasta kaart kasutas 2011. aasta rahvusandmeid 1 km ruutude kaupa Statistikaameti endisest kaardirakendusest. Seetõttu on siinne rahvusjaotus ruudu tasemel hinnang, aga kogu Eesti summad võrduvad ametlikega.</p>
-<h2 style="margin-top:28px">Kes on kaardil</h2>
-<p>Eesti alalised elanikud, kõik vanused: 1 331 824 inimest rahvaloenduse seisuga 31.12.2021 ja 1 360 745 inimest 1.1.2026. Alalise elaniku määrab Statistikaamet registriandmete põhjal. Elamisloa liik ega kodakondsus ei ole tingimus. Elukoht on määratud kõigile, eraldi teadmata elukohaga rühma ei ole. Rahvus on inimese enda määratud. Kelle rahvus pole teada (2021: 6 711, 2026: 5 398), on kaardil eraldi rühmana.</p>
+<p>See on taaslooming Statistikaameti 2015. aasta blogikaardist <a href="https://www.stat24.ee/2015/10/rahvuste-paiknemine-eestis/">„Rahvuste paiknemine Eestis“</a>, mille algne interaktiivne leht enam ei tööta. Kaarti on täiustatud, ning saab vaadata rahvusi nii üksiktäppide, sektorringide kui ka 1x1 km ruutudena.</p>
+<p class="small">Allikad: <a href="https://andmed.stat.ee/et/stat/rahvaloendus__rel2021">andmed.stat.ee</a> (RL21429, RL21004, RV0222U, RV068), <a href="https://stat.ee/et/metaandmed/30003/det">rahvaloenduse metaandmed</a>, <a href="https://storymaps.arcgis.com/stories/0c3f940a39454a5396432d666e79006e">Statistikaameti rahvaloenduse kaardilugu</a>, <a href="https://stat.ee/en/find-statistics/spatial-data">stat.ee ruumiandmed</a>, Maa- ja Ruumiamet ETAK (hooned, teed, veekogud). Eeskuju: stat24.ee, 2015.</p>
 </div>
 <div>
 <h2>Kuidas kaart on tehtud</h2>
 <ul>
-<li><b>Rahvaarv ruudus:</b> 2021: rahvaloenduse 1×1 km ruudud. Alla 4 elanikuga ruudud (6 450) on avaldatud kui „−4“, neis on kaardil 1–3 täppi nii, et kokku tuleb loenduse rahvaarv. 2026: Statistikaameti 1×1 km ruutkaart seisuga 1.1.2026.</li>
-<li><b>Rahvus ruudus:</b> rahvust ruutude kaupa ei avaldata, seega on ruudu jaotus hinnang. See järgib asula eestlaste osakaalu (RL21004), linnaosa, linna või valla rahvuste koosseisu (RL21429) ja maakonna, Tallinna ning Tartu linna koosseisu. Kogu Eesti summad rahvuste kaupa võrduvad täpselt ametlikega: 2021 RL21429, 2026 RV0222U.</li>
-<li><b>Täpi asukoht:</b> iga täpp on paigutatud juhuslikku kohta mõnes samas ruudus asuvas elu- või ühiskondlikus hoones. Suurem ja kõrgem maja saab rohkem täppe (pind × korruste arv). Hooned on Maa- ja Ruumiameti ETAK-ist koos ehitisregistri kasutusotstarbega. Täpid on ainult hoonetes, millel on eluotstarve. Suvilatele ja aiamajadele antakse väiksem kaal.</li>
-<li><b>Sektorringid:</b> rahvuste osakaalud ringdiagrammidena. Ringi pindala vastab elanike arvule. Eemalt vaadates on üks ring omavalitsuse kohta, sisse suumides asula või linnaosa kohta. Ringe on nende tegelikust keskpunktist veidi nihutatud, et need üksteist ei kataks.</li>
-<li><b>Kolme rühma segu:</b> iga 1 km ruudu värv tuleb värviringi kolmnurgast. Eestlased on sinised, venelased punased ja muud rahvused rohelised. Kahe rühma pooleks segu annab nende vahevärvi, kolme võrdne segu on hall.</li>
-<li><b>Ühe rühma osakaal:</b> iga 1 km ruut on värvitud valitud rühma osakaalu järgi. Väiksemate rühmade jaoks on skaala tundlikum (kuni 20%).</li>
-<li><b>Rahvuste segunemine:</b> Gini-Simpsoni indeks ehk tõenäosus, et kaks juhuslikult valitud elanikku samast ruudust on eri rahvusest. Rahvus teadmata on arvutusest välja jäetud.</li>
-<li><b>Muutus 2021–2026:</b> 1.1.2026 ja 2021. aasta loenduse vahe 1 km ruudus.</li>
+<li>Iga ruudu <b>rahvaarv</b> pärineb Statistikaameti 2021. ja 2026. aasta 1x1 km ruutkaartidelt.</li>
+<li>Ruutude <b>rahvusjaotus</b> on kalibreeritud asulate (RL21004), linnaosade ja valdade (RL21429, RV068) ning maakondade, Tallinna ja Tartu linna (RV0222U) ametlikele summadele.</li>
+<li><b>Täppide arv ehk tihedus</b> on 1x1 km täpsusega (ametlik ruutkaart, täpid paigutatud sama ruudu elamutesse).</li>
+<li><b>Täppide värv</b> (rahvuste osakaal) on asula ja linnaosa täpsusega (keskmiselt ~3,5x3,5 km), sest Statistikaamet ei avalda rahvust 1x1 km ruutude kaupa, ühe linnaosa või asula kõigis ruutudes on sama värvisegu.</li>
+<li>Hiirega ruudule või linnaosale osutades kuvatavad <b>rahvuste arvud</b> on asula ja piirkonna tasandilt tuletatud hinnangud.</li>
+<li><b>Sektorringid</b> näitavad rahvuste osakaale elanike arvuga võrdeliste ringidena, nihutades neid omavalitsuste ja asulate juures üksteisest kergelt eemale.</li>
+<li><b>Kolme rühma segu</b> värvib iga ruudu eestlaste, venelaste ja muude rahvuste vahekorra järgi värvikolmnurgast, kus võrdne segu on hall.</li>
+<li><b>Ühe rühma osakaal</b> värvib 1 km ruudud valitud rahvuse osatähtsuse järgi, kasutades väiksemate rühmade puhul tundlikumat skaalat kuni 20 protsendini.</li>
+<li><b>Rahvuste segunemine</b> arvutab Gini-Simpsoni indeksi ehk tõenäosuse, et kaks juhuslikku sama ruudu elanikku on eri rahvusest, jättes teadmata rahvuse välja.</li>
+<li><b>Muutus 2021–2026</b> näitab 2026. aasta hinnangu ja 2021. aasta loenduse elanike arvu vahet igas 1 km ruudus.</li>
 </ul>
-<p class="small">Asulate arve on Statistikaamet konfidentsiaalsuse kaitseks kergelt moonutanud.</p>
-<p class="small">Allikad: <a href="https://andmed.stat.ee/et/stat/rahvaloendus__rel2021">andmed.stat.ee</a> (RL21429, RL21004, RV0222U), <a href="https://stat.ee/et/metaandmed/30003/det">rahvaloenduse metaandmed</a>, <a href="https://storymaps.arcgis.com/stories/0c3f940a39454a5396432d666e79006e">Statistikaameti rahvaloenduse kaardilugu</a>, <a href="https://stat.ee/en/find-statistics/spatial-data">stat.ee ruumiandmed</a>, Maa- ja Ruumiamet ETAK (hooned, teed, veekogud). Eeskuju: stat24.ee, 2015.</p>
 </div>
 </div></section>
 
@@ -133,25 +123,28 @@ const PLACES=[['Eesti',553,6496,390,'eesti'],['Tallinn',544,6588,17,'tallinn'],[
 const OX=300000,OY=6300000;
 const $=id=>document.getElementById(id);
 const cv=$('cv'),box=$('mapbox'),tip=$('tip'),load=$('load'),ctx=cv.getContext('2d');
-let mode='dots',PIES={},HEXC={},grp=1,dotMul=1,KOVT={};
+let mode='dots',PIES={},grp=1,dotMul=1,KOVT={},progText='Laen andmeid…',progTot=15;
 let cells,meta,bm,D21,D26,cur,year=2021,on=[1,1,1,1,1,1,1],W=0,H=0,dpr=1,view={cx:553000,cy:6496000,mpp:300},layers={},grid=new Map(),landPath;
 const fmt=n=>Math.round(n).toLocaleString('et-EE');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kovOf=k=>year===2026&&k==='0803'?'0251':k;
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
 
+const prog={};
+function showProg(){const mb=Object.values(prog).reduce((a,b)=>a+b,0)/1048576;load.textContent=`${progText} ${mb.toFixed(1).replace('.',',')} MB / ~${progTot} MB`;}
 async function get(u,label,type){const r=await fetch(u);if(!r.ok)throw new Error(u);const rd=r.body.getReader();let got=0,ch=[];for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;prog[label]=got;showProg();}
   const b=await new Blob(ch).arrayBuffer();if(type==='png'){const bmp=await createImageBitmap(new Blob([b],{type:'image/png'}),{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const o=new Uint8Array(c.width*c.height*3);for(let i=0,j=0;j<o.length;i+=4){o[j++]=d[i];o[j++]=d[i+1];o[j++]=d[i+2];}return o;}
   return JSON.parse(new TextDecoder().decode(b));}
-const prog={};function showProg(){const mb=Object.values(prog).reduce((a,b)=>a+b,0)/1048576;load.textContent=`Laen andmeid… ${mb.toFixed(1).replace('.',',')} MB / ~14 MB`;}
 
 const cnt21=cl=>{const u=cl[8]||0,b=cl[9]||0,f=cl[10]||0;return [cl[3],cl[4],u,b,f,cl[5]-u-b-f,cl[6]];};
 const cnt26=cl=>cl.slice(11,18);
 function decodeDots(bin,cnt){const count=cells.map(cnt),N=count.reduce((s,q)=>s+q.reduce((a,b)=>a+b,0),0),x=new Float32Array(N),y=new Float32Array(N),c=new Uint8Array(N),start=new Uint32Array(cells.length+1);let k=0;
   cells.forEach((cl,i)=>{start[i]=k;const ct=count[i],n=ct.reduce((a,b)=>a+b,0),bx=cl[0]*1000-500-OX,by=cl[1]*1000-500-OY;let m=0;
     for(let q=0;q<n;q++,k++){const v=(bin[3*k]<<16)|(bin[3*k+1]<<8)|bin[3*k+2];x[k]=bx+(v>>>13);y[k]=by+((v>>>2)&2047);const f=v&3;
-      if(f===2){c[k]=m<ct[2]?2:m<ct[2]+ct[3]?3:m<ct[2]+ct[3]+ct[4]?4:5;m++;}else c[k]=f===3?6:f;}});
+      if(f===2){c[k]=m<ct[2]?2:m<ct[2]+ct[3]?3:m<ct[2]+ct[3]+ct[4]?4:5;m++;}else c[k]=f===3?6:f;}
+    const a=start[i],r=rng(i+99);for(let p=k-1;p>a;p--){const q=a+((r()*(p-a+1))|0);let t=x[p];x[p]=x[q];x[q]=t;t=y[p];y[p]=y[q];y[q]=t;t=c[p];c[p]=c[q];c[q]=t;}});
   start[cells.length]=k;return {x,y,c,start,count};}
-async function ensure26(){if(D26)return;load.style.display='grid';const bin=await get('dots26.png','d26','png');D26=decodeDots(bin,cnt26);}
+async function ensure26(){if(D26)return;for(const k in prog)delete prog[k];progText='Laen 2026. aasta hinnangut…';progTot=4;load.style.display='grid';const bin=await get('dots26.png','d26','png');D26=decodeDots(bin,cnt26);}
 function bucketize(list,closed){const B=new Map();for(const e of list){let x=e[0],y=e[1];const key=Math.floor(x/20000)+'_'+Math.floor(y/20000);let p=B.get(key);if(!p){p=new Path2D();B.set(key,p);}
   p.moveTo(x-OX,y-OY);for(let i=2;i<e.length;i+=2){x+=e[i];y+=e[i+1];p.lineTo(x-OX,y-OY);}if(closed)p.closePath();}return B;}
 function buildBase(){landPath=new Path2D();for(const e of bm.land){let x=e[0],y=e[1];landPath.moveTo(x-OX,y-OY);for(let i=2;i<e.length;i+=2){x+=e[i];y+=e[i+1];landPath.lineTo(x-OX,y-OY);}landPath.closePath();}
@@ -171,10 +164,12 @@ function dorling(P,gap,cs){const n=P.length;
       A.x-=ux*o*wa;A.y-=uy*o*wa;B.x+=ux*o*(1-wa);B.y+=uy*o*(1-wa);moved++;}
     if(it<280)for(const p of P){p.x+=(p.ox-p.x)*.06;p.y+=(p.oy-p.y)*.06;}else if(!moved)break;}}
 function pieData(level){const key=level+'_'+year;if(PIES[key])return PIES[key];const G=new Map();
-  cells.forEach((cl,i)=>{const id=level?cl[7]:meta.asula[cl[7]][3];let g=G.get(id);if(!g){g={id,n:[0,0,0,0,0,0,0],sx:0,sy:0,t:0};G.set(id,g);}
-    const ct=cur.count[i];let t=0;for(let j=0;j<7;j++){g.n[j]+=ct[j];t+=ct[j];}g.sx+=(cl[0]*1000)*t;g.sy+=(cl[1]*1000)*t;g.t+=t;});
+  cells.forEach((cl,i)=>{const id=level?cl[7]:kovOf(meta.asula[cl[7]][3]);let g=G.get(id);if(!g){g={id,n:[0,0,0,0,0,0,0],sx:0,sy:0,t:0};G.set(id,g);}
+    const ct=cur.count[i];let t=0;for(let j=0;j<7;j++){g.n[j]+=ct[j];t+=ct[j];}g.sx+=(cl[0]*1000+500)*t;g.sy+=(cl[1]*1000+500)*t;g.t+=t;});
+  for(const g of G.values()){g.cx=g.t?g.sx/g.t:0;g.cy=g.t?g.sy/g.t:0;}
+  if(!level){const off=year===2026?meta.kov26:meta.kov21;if(off)for(const [id,g] of G)if(off[id]&&g.t){g.n=off[id].slice();g.t=g.n.reduce((a,b)=>a+b,0);}}
   const A=level?110:1400;
-  const P=[...G.values()].filter(g=>g.t>0).map(g=>{const x=g.sx/g.t,y=g.sy/g.t;return {name:level?meta.asula[g.id][0]:(meta.kov[g.id]||''),sub:level?(meta.kov[meta.asula[g.id][3]]||''):'',n:g.n,t:g.t,ox:x,oy:y,x,y,r:Math.sqrt(g.t*A/Math.PI)};});
+  const P=[...G.values()].filter(g=>g.t>0).map(g=>({name:level?meta.asula[g.id][0]:(meta.kov[g.id]||''),sub:level?(meta.kov[kovOf(meta.asula[g.id][3])]||''):'',n:g.n,t:g.t,ox:g.cx,oy:g.cy,x:g.cx,y:g.cy,r:Math.sqrt(g.t*A/Math.PI)}));
   dorling(P,level?10:200,level?1200:12000);return PIES[key]=P;}
 const pieLevel=()=>view.mpp<60?1:0;
 function drawPies(){const P=pieData(pieLevel()),k=dpr/view.mpp,w=cv.width,h=cv.height;
@@ -185,13 +180,13 @@ function drawPies(){const P=pieData(pieLevel()),k=dpr/view.mpp,w=cv.width,h=cv.h
   pieLabels(P,1);}
 function pieAt(sx,sy){const x=view.cx+(sx-W/2)*view.mpp,y=view.cy-(sy-H/2)*view.mpp;for(const p of pieData(pieLevel()))if((p.x-x)**2+(p.y-y)**2<=p.r*p.r)return p;return null;}
 function showPieTip(p,sx,sy){if(!p){tip.style.display='none';return;}
-  let h=`<b>${esc(p.name)}</b><div class="r" style="margin-top:6px"><span>${year===2021?'Elanikke 2021':'Elanikke 2026'}</span><span>${fmt(p.t)}</span></div>`;
-  for(let j=0;j<7;j++)if(p.n[j])h+=`<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${HEX[j]};margin-right:6px"></i>${NAMES[j]}</span><span>~${fmt(p.n[j])} (${(p.n[j]/p.t*100).toFixed(p.n[j]/p.t<.1?1:0).replace('.',',')}%)</span></div>`;
+  let h=`<b>${esc(p.name)}</b><div class="r" style="margin-top:6px"><span>${year===2021?'Elanikke 2021':'Hinnang 2026'}</span><span>${fmt(p.t)}</span></div>`;
+  for(let j=0;j<7;j++)if(p.n[j])h+=`<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${HEX[j]};margin-right:6px"></i>${NAMES[j]}</span><span>${fmt(p.n[j])} (${(p.n[j]/p.t*100).toFixed(p.n[j]/p.t<.1?1:0).replace('.',',')}%)</span></div>`;
   tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-8,sx+14)+'px';tip.style.top=Math.max(8,Math.min(H-th-8,sy+14))+'px';}
-function hover(sx,sy){if(mode==='pies'||mode==='bars')showPieTip(pieAt(sx,sy),sx,sy);else if(mode==='hex'){const g=hexAt(sx,sy);showPieTip(g&&{name:`Kuusnurk ${String(hexSize()/1000).replace('.',',')} km`,sub:'',n:g.n,t:g.t},sx,sy);}else showTip(cellAt(sx,sy),sx,sy);}
+function hover(sx,sy){if(mode==='pies')showPieTip(pieAt(sx,sy),sx,sy);else showTip(cellAt(sx,sy),sx,sy);}
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 let SHB=[0,.05,.15,.3,.5,.7];const SHBIG=[0,.05,.15,.3,.5,.7],SHSMALL=[0,.01,.025,.05,.1,.2],DIVB=[0,.1,.2,.3,.4,.5],DIVC=['#f4f1c9','#c9e3a0','#7cc9a0','#3a9ea0','#2f6e98','#3b3f86'];
-const CHB=[-50,-10,-1,1,10,50],CHC=['#b2182b','#ef8a62','#fddbc7','#f2f2f2','#d1e5f0','#67a9cf','#2166ac'];
+const CHC=['#b2182b','#ef8a62','#fddbc7','#f2f2f2','#d1e5f0','#67a9cf','#2166ac'];
 function shareCols(){SHB=grp<=1?SHBIG:SHSMALL;const c=grp<7?COLS[grp]:[60,60,60];return [.1,.28,.46,.64,.82,1].map(t=>`rgb(${mix([236,236,232],c.map(v=>v*.85),t)})`);}
 const TRIH=[220,340,100];
 function triRGB(a,b,c){const t=a+b+c||1;a/=t;b/=t;c/=t;let x=0,y=0;[a,b,c].forEach((w,i)=>{const h=TRIH[i]*Math.PI/180;x+=w*Math.cos(h);y+=w*Math.sin(h);});
@@ -200,7 +195,7 @@ function triRGB(a,b,c){const t=a+b+c||1;a/=t;b/=t;c/=t;let x=0,y=0;[a,b,c].forEa
   return [(r+m)*255|0,(g+m)*255|0,(bb+m)*255|0];}
 const tri3=ct=>[ct[0],ct[1],ct[2]+ct[3]+ct[4]+ct[5]];
 function drawTriLegend(){const c=document.createElement('canvas'),S=2,w=200*S,h=182*S;c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h);
-  const P=[[w/2,14*S],[14*S,h-26*S],[w-14*S,h-26*S]];// est top, rus bottom-left, other bottom-right
+  const P=[[w/2,14*S],[14*S,h-26*S],[w-14*S,h-26*S]];
   const den=(P[1][1]-P[2][1])*(P[0][0]-P[2][0])+(P[2][0]-P[1][0])*(P[0][1]-P[2][1]);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const l1=((P[1][1]-P[2][1])*(x-P[2][0])+(P[2][0]-P[1][0])*(y-P[2][1]))/den,l2=((P[2][1]-P[0][1])*(x-P[2][0])+(P[0][0]-P[2][0])*(y-P[2][1]))/den,l3=1-l1-l2;
     if(l1<0||l2<0||l3<0)continue;const q=triRGB(l1,l2,l3),o=(y*w+x)*4;im.data[o]=q[0];im.data[o+1]=q[1];im.data[o+2]=q[2];im.data[o+3]=255;}
@@ -213,36 +208,15 @@ function cellFill(i){const ct=cur.count[i];let t=0;for(const v of ct)t+=v;
   if(mode==='tri'){const q=tri3(ct);if(!(q[0]+q[1]+q[2]))return null;return `rgb(${triRGB(...q)})`;}
   if(mode==='share'){if(!t)return null;return shareCols()[cls(ct[grp]/t,SHB)];}
   if(mode==='div'){if(!t)return null;return DIVC[cls(divIdx(ct),DIVB)];}
-  if(mode==='change'){const d=chg(i);if(!t&&!d)return null;return CHC[d<=-50?0:d<=-10?1:d<=-1?2:d<1?3:d<10?4:d<50?5:6];}}
-function drawCells(){const w=cv.width,h=cv.height,k=dpr/view.mpp,hw=W/2*view.mpp+1000,hh=H/2*view.mpp+1000,gap=Math.min(1,view.mpp/40)*0+(1000*k>6?1*dpr:0),sh=shareCols();
+  if(mode==='change'){const a=D21.count[i].reduce((p,q)=>p+q,0),d=chg(i);if(!t&&!a)return null;return CHC[d<=-50?0:d<=-10?1:d<-3?2:d<=3?3:d<10?4:d<50?5:6];}}
+function drawCells(){const w=cv.width,h=cv.height,k=dpr/view.mpp,hw=W/2*view.mpp+1000,hh=H/2*view.mpp+1000,gap=1000*k>6?1*dpr:0;
   ctx.globalAlpha=.88;
   for(let i=0;i<cells.length;i++){const cl=cells[i],cx=cl[0]*1000,cy=cl[1]*1000;if(Math.abs(cx+500-view.cx)>hw||Math.abs(cy+500-view.cy)>hh)continue;const f=cellFill(i);if(!f)continue;
     const X=w/2+(cx-view.cx)*k,Y=h/2-(cy+1000-view.cy)*k,S=1000*k;ctx.fillStyle=f;ctx.fillRect(X,Y,S-gap,S-gap);}
   ctx.globalAlpha=1;}
-function drawBars(){const P=pieData(pieLevel()),k=dpr/view.mpp,w=cv.width,h=cv.height;
-  for(const p of P){const X=w/2+(p.x-view.cx)*k,Y=h/2-(p.y-view.cy)*k,R=p.r*k;if(X+R<0||Y+R<0||X-R>w||Y-R>h)continue;
-    const bw=R*.8,bh=R*1.8,x0=X-bw/2,yb=Y+bh/2;let yy=yb;
-    for(let j=0;j<7;j++){if(!p.n[j]||!on[j])continue;const hh=p.n[j]/p.t*bh;ctx.fillStyle=`rgb(${COLS[j]})`;ctx.fillRect(x0,yy-hh,bw,hh);yy-=hh;}
-    if(yy>yb-bh+.01){ctx.fillStyle='#dcdcdc';ctx.fillRect(x0,yb-bh,bw,yy-(yb-bh));}
-    if(R>3*dpr){ctx.lineWidth=Math.min(1.5,R/12/dpr)*dpr;ctx.strokeStyle='#fff';ctx.strokeRect(x0,yb-bh,bw,bh);}}
-  pieLabels(P,.9);}
 function pieLabels(P,f){const k=dpr/view.mpp,w=cv.width,h=cv.height;ctx.font=`600 ${12*dpr}px "Open Sans",sans-serif`;ctx.textAlign='center';ctx.textBaseline='top';ctx.lineWidth=3*dpr;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.fillStyle='#3a3f44';
   for(const p of P){const R=p.r*k;if(R<26*dpr)continue;const X=w/2+(p.x-view.cx)*k,Y=h/2-(p.y-view.cy)*k+R*f+3*dpr;if(X<0||Y<0||X>w||Y>h)continue;
     const t=p.name.replace(/ (linnaosa|vald|linn|alevik|alev|küla)$/,'');ctx.strokeText(t,X,Y);ctx.fillText(t,X,Y);}}
-const HEXS=[1000,2000,4000,8000,16000];
-const hexSize=()=>HEXS.find(s=>s/view.mpp>=14)||16000;
-function hexData(S){const key=S+'_'+year;if(HEXC[key])return HEXC[key];const M=new Map(),r3=Math.sqrt(3);
-  cells.forEach((cl,i)=>{const x=cl[0]*1000+500,y=cl[1]*1000+500;let q=(r3/3*x-y/3)/S,r=(2/3*y)/S,cz=-q-r,rq=Math.round(q),rr=Math.round(r),rz=Math.round(cz);
-    const dq=Math.abs(rq-q),dr=Math.abs(rr-r),dz=Math.abs(rz-cz);if(dq>dr&&dq>dz)rq=-rr-rz;else if(dr>dz)rr=-rq-rz;
-    const id=rq+'_'+rr;let g=M.get(id);if(!g){g={x:S*r3*(rq+rr/2),y:S*1.5*rr,n:[0,0,0,0,0,0,0],t:0};M.set(id,g);}const ct=cur.count[i];for(let j=0;j<7;j++){g.n[j]+=ct[j];g.t+=ct[j];}});
-  const H=[...M.values()].filter(g=>g.t>0),ts=H.map(g=>g.t).sort((a,b)=>a-b),cap=ts[Math.floor(ts.length*.97)]||1;H.forEach(g=>g.r=S*r3/2*.92*Math.min(1,Math.sqrt(g.t/cap)));
-  return HEXC[key]={H,S,cap};}
-function drawHex(){const {H,S}=hexData(hexSize()),k=dpr/view.mpp,w=cv.width,h=cv.height,Sp=S*k;
-  for(const g of H){const X=w/2+(g.x-view.cx)*k,Y=h/2-(g.y-view.cy)*k;if(X+Sp<0||Y+Sp<0||X-Sp>w||Y-Sp>h)continue;
-    ctx.beginPath();for(let a=0;a<6;a++){const an=Math.PI/180*(60*a-30);ctx.lineTo(X+Sp*Math.cos(an),Y+Sp*Math.sin(an));}ctx.closePath();ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill();ctx.strokeStyle='rgba(120,125,130,.35)';ctx.lineWidth=dpr;ctx.stroke();
-    const R=g.r*k;let a0=-Math.PI/2;for(let j=0;j<7;j++){if(!g.n[j]||!on[j])continue;const a1=a0+g.n[j]/g.t*Math.PI*2;ctx.beginPath();ctx.moveTo(X,Y);ctx.arc(X,Y,R,a0,a1);ctx.closePath();ctx.fillStyle=`rgb(${COLS[j]})`;ctx.fill();a0=a1;}
-    if(a0<Math.PI*1.5-1e-6){ctx.beginPath();ctx.moveTo(X,Y);ctx.arc(X,Y,R,a0,Math.PI*1.5);ctx.closePath();ctx.fillStyle='#dcdcdc';ctx.fill();}}}
-function hexAt(sx,sy){const {H}=hexData(hexSize()),x=view.cx+(sx-W/2)*view.mpp,y=view.cy-(sy-H/2)*view.mpp;let best=null,bd=Infinity;for(const g of H){const d=(g.x-x)**2+(g.y-y)**2;if(d<bd){bd=d;best=g;}}return best&&bd<hexSize()**2?best:null;}
 function render(){raf=0;if(!cur)return;const w=cv.width,h=cv.height,mpp=view.mpp,k=dpr/mpp;
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#cfd1d3';ctx.fillRect(0,0,w,h);
   ctx.setTransform(k,0,0,-k,w/2-(view.cx-OX)*k,h/2+(view.cy-OY)*k);ctx.lineJoin='round';ctx.lineCap='round';
@@ -255,9 +229,8 @@ function render(){raf=0;if(!cur)return;const w=cv.width,h=cv.height,mpp=view.mpp
   if(mpp<160){ctx.lineWidth=lw(Math.max(.8,Math.min(5,14/mpp)));for(const kk of keys){const p=layers.sec.get(kk);if(p)ctx.stroke(p);}}
   ctx.lineWidth=lw(Math.max(1.1,Math.min(8,26/mpp)));for(const kk of keys){const p=layers.major.get(kk);if(p)ctx.stroke(p);}
   ctx.setTransform(1,0,0,1,0,0);
-  if(mode==='pies')drawPies();else if(mode==='bars')drawBars();else if(mode==='hex')drawHex();else if(mode!=='dots')drawCells();
-  if(mode!=='dots'){if(mode!=='pies'&&mode!=='bars'&&mode!=='hex'){drawLabels();}}else{
-  // dots
+  if(mode==='pies')drawPies();else if(mode!=='dots')drawCells();
+  if(mode!=='dots'){if(mode!=='pies')drawLabels();}else{
   const img=ctx.getImageData(0,0,w,h),px=img.data;
   const sz=Math.min(12,Math.round((mpp<1.2?4:mpp<3?3:mpp<9?2:1)*(1+(dotMul-1)*.75))),a=Math.min(.95,Math.max(.22,Math.sqrt(10/mpp))),ia=1-a,off=(sz/2)|0;
   const ox=w/2-(view.cx-OX)*k,oy=h/2+(view.cy-OY)*k,hw=W/2*mpp+600,hh=H/2*mpp+600;
@@ -269,7 +242,7 @@ function render(){raf=0;if(!cur)return;const w=cv.width,h=cv.height,mpp=view.mpp
   drawLabels();
   }
   function drawLabels(){
-  ctx.font=`${400} ${12*dpr}px "Open Sans",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3*dpr;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.fillStyle='#5a5f64';
+  ctx.font=`400 ${12*dpr}px "Open Sans",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3*dpr;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.fillStyle='#5a5f64';
   for(const p of bm.places){const big=p[1]==='linn'&&p[2]>=12000,town=p[1]==='linn',show=big?mpp<420:town?mpp<110:mpp<22;if(!show)continue;
     if(p[0]==='Tallinn'&&mpp<25)continue;const X=w/2+(p[3]-view.cx)*k,Y=h/2-(p[4]-view.cy)*k;if(X<0||Y<0||X>w||Y>h)continue;
     const t=(big?p[0].replace(' linn',''):p[0].replace(/ (linn|alevik|alev|küla)$/,'')).toUpperCase();if(t===$('ttl').textContent.toUpperCase())continue;ctx.strokeText(t,X,Y);ctx.fillText(t,X,Y);}
@@ -282,13 +255,14 @@ function fly(p){view={cx:p[1]*1000,cy:p[2]*1000,mpp:Math.max(p[3]*1000/W,p[3]*65
 const fromHash=()=>fly(PLACES.find(q=>'#'+q[4]===location.hash)||PLACES[0]);
 
 function cellAt(sx,sy){const x=view.cx+(sx-W/2)*view.mpp,y=view.cy-(sy-H/2)*view.mpp;const i=grid.get(Math.floor(x/1000)*10000+Math.floor(y/1000));return i===undefined?null:i;}
-function kovTot(){if(KOVT[year])return KOVT[year];const M={};cells.forEach((cl,i)=>{const k=meta.asula[cl[7]][3],ct=cur.count[i];const a=M[k]||(M[k]=[0,0,0,0,0,0,0]);for(let j=0;j<7;j++)a[j]+=ct[j];});return KOVT[year]=M;}
-function showTip(i,sx,sy){if(i===null){tip.style.display='none';return;}const c=cells[i],as=meta.asula[c[7]],kov=meta.kov[as[3]]||'',ct=cur.count[i],t=ct.reduce((a,b)=>a+b,0);
-  let h=`<b>${esc(as[0])}</b><div class="r" style="margin-top:6px"><span>${year===2021?'Elanikke 2021':'Elanikke 2026'}</span><span>${year===2021&&c[2]<0?'alla 4':fmt(t)}</span></div>`;
-  for(let j=0;j<7;j++)if(ct[j])h+=`<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${HEX[j]};margin-right:6px"></i>${NAMES[j]}</span><span>~${fmt(ct[j])} (${Math.round(ct[j]/t*100)}%)</span></div>`;
-  if(mode==='div')h+=`<div class="r" style="margin-top:6px"><b>Segunemise indeks</b><b>${divIdx(ct).toFixed(2).replace('.',',')}</b></div>`;
+function kovTot(){if(KOVT[year])return KOVT[year];const off=year===2026?meta.kov26:meta.kov21;if(off)return KOVT[year]=off;const M={};cells.forEach((cl,i)=>{const k=kovOf(meta.asula[cl[7]][3]),ct=cur.count[i];const a=M[k]||(M[k]=[0,0,0,0,0,0,0]);for(let j=0;j<7;j++)a[j]+=ct[j];});return KOVT[year]=M;}
+function showTip(i,sx,sy){if(i===null){tip.style.display='none';return;}const c=cells[i],as=meta.asula[c[7]],kv=kovOf(as[3]),kov=meta.kov[kv]||'',ct=cur.count[i],t=ct.reduce((a,b)=>a+b,0);
+  if(!t&&mode!=='change'){tip.style.display='none';return;}
+  let h=`<b>${esc(as[0])}</b><div class="r" style="margin-top:6px"><span>${year===2021?'Elanikke 2021':'Hinnang 2026'}</span><span>${year===2021&&c[2]<0?'1–3':fmt(t)}</span></div>`;
+  for(let j=0;j<7;j++)if(ct[j])h+=`<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${HEX[j]};margin-right:6px"></i>${NAMES[j]}</span><span>${fmt(ct[j])} (${Math.round(ct[j]/t*100)}%)</span></div>`;
+  if(mode==='div'&&t)h+=`<div class="r" style="margin-top:6px"><b>Segunemise indeks</b><b>${divIdx(ct).toFixed(2).replace('.',',')}</b></div>`;
   if(mode==='change'){const d=chg(i);h+=`<div class="r" style="margin-top:6px"><b>Muutus 2021→2026 (${grp===7?'kõik':NAMES[grp].toLowerCase()})</b><b>${d>0?'+':''}${fmt(d)}</b></div>`;}
-  const KT=kovTot(),kt=KT[as[3]];if(kt){const T=kt.reduce((p,q)=>p+q,0);h+=`<div style="margin-top:6px;color:var(--mute)">${esc(kov)} kokku: ${fmt(T)} elanikku, eestlasi ${Math.round(kt[0]/T*100)}%, venelasi ${Math.round(kt[1]/T*100)}%, muid ${Math.round((T-kt[0]-kt[1]-kt[6])/T*100)}%</div>`;}
+  const KT=kovTot(),kt=KT[kv];if(kt){const T=kt.reduce((p,q)=>p+q,0);h+=`<div style="margin-top:6px;color:var(--mute)">${esc(kov)} kokku: ${fmt(T)} elanikku, eestlasi ${Math.round(kt[0]/T*100)}%, venelasi ${Math.round(kt[1]/T*100)}%, muid ${Math.round((T-kt[0]-kt[1]-kt[6])/T*100)}%</div>`;}
   tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(W-tw-8,sx+14)+'px';tip.style.top=Math.max(8,Math.min(H-th-8,sy+14))+'px';}
 
 const ptrs=new Map();let moved=0,pinch=0;
@@ -309,24 +283,23 @@ function setYear(y){year=y;cur=y===2026?D26:D21;$('y21').setAttribute('aria-pres
   const cellMode=mode==='share'||mode==='div'||mode==='change'||mode==='tri';$('szRow').style.display=mode==='dots'?'':'none';$('cats').style.display=cellMode?'none':'';$('ramp').style.display=cellMode?'':'none';
   $('grpRow').style.display=mode==='share'||mode==='change'?'':'none';$('y21').parentElement.style.display=mode==='change'?'none':'';
   const sw=(c,t)=>`<div><b style="background:${c}"></b>${t}</div>`;
-  if(mode==='tri'){$('ramp').innerHTML='<div class="tri"></div><div style="color:var(--mute);font-size:12px">Muud = ukrainlased, valgevenelased, soomlased ja teised. Võrdne segu on hall, kahe rühma pooleks segu on nende vahevärv.</div>';$('ramp').querySelector('.tri').appendChild(drawTriLegend());}
+  if(mode==='tri'){$('ramp').innerHTML='<div class="tri"></div><div style="color:var(--mute);font-size:12px">Muud = ukrainlased, valgevenelased, soomlased ja teised. Võrdne segu on hall.</div>';$('ramp').querySelector('.tri').appendChild(drawTriLegend());}
   if(mode==='share')$('ramp').innerHTML=shareCols().map((c,i)=>sw(c,i<5?`${String(+(SHB[i]*100).toFixed(1)).replace('.',',')}–${String(+(SHB[i+1]*100).toFixed(1)).replace('.',',')}%`:`üle ${SHB[i]*100}%`)).reverse().join('');
-  if(mode==='div')$('ramp').innerHTML=DIVC.map((c,i)=>sw(c,i<5?`${String(DIVB[i]).replace('.',',')}–${String(DIVB[i+1]).replace('.',',')}`:`üle ${String(DIVB[i]).replace('.',',')}`)).reverse().join('')+'<div style="color:var(--mute);font-size:12px">0 = kõik ühest rahvusest, 0,5 = kaks võrdset rühma</div>';
-  if(mode==='change')$('ramp').innerHTML=['kasv üle 50','kasv 10–50','kasv 1–10','muutus alla 1','kahanemine 1–10','kahanemine 10–50','kahanemine üle 50'].map((t,i)=>sw(CHC[6-i],t)).join('')+'<div style="color:var(--mute);font-size:12px">inimest 1 km ruudu kohta</div>';
-  const N=meta.y2026.national,uk=meta.y2026.ukr['00'];
-  const unit={dots:'1 punkt = 1 inimene.',pies:'Ringi pindala vastab elanike arvule. Väljas omavalitsused, sisse suumides asulad ja linnaosad.',bars:'Tulba pindala vastab elanike arvule, tulp näitab osakaale (100%). Väljas omavalitsused, sisse suumides asulad ja linnaosad.',
-    tri:'',share:'Valitud rühma osakaal 1 km ruudu elanikest.',div:'Gini-Simpsoni indeks 1 km ruudus, rahvus teadmata välja jäetud.',hex:'Kuusnurga ringi suurus vastab elanike arvule (suurimad on võrdsed). Kuusnurgad suurenevad välja suumides.'}[mode]||'';
-  if(mode==='change'){$('ynote').textContent='Ruudu tasemel on see hinnang, mitte loendus.';}else $('ynote').textContent=unit;
-  $('kpis').innerHTML=`<div class="kpi"><b>${fmt(T)}</b><span>${y===2021?'elanikku 2021 (loendus)':'elanikku 1.1.2026'}</span></div>`+tot.map((v,i)=>`<div class="kpi"><b>${(v/T*100).toFixed(1).replace('.',',')}%</b><span><i style="background:${HEX[i]}"></i>${NAMES[i].toLowerCase()}</span></div>`).join('');
+  if(mode==='div')$('ramp').innerHTML=DIVC.map((c,i)=>sw(c,i<5?`${String(DIVB[i]).replace('.',',')}–${String(DIVB[i+1]).replace('.',',')}`:`üle ${String(DIVB[i]).replace('.',',')}`)).reverse().join('')+'<div style="color:var(--mute);font-size:12px">0 = üks rahvus, 0,5 = kaks võrdset rühma</div>';
+  if(mode==='change')$('ramp').innerHTML=['kasv üle 50','kasv 10–49','kasv 4–9','muutus −3…+3','kahanemine 4–9','kahanemine 10–49','kahanemine üle 50'].map((t,i)=>sw(CHC[6-i],t)).join('')+'<div style="color:var(--mute);font-size:12px">inimest 1 km ruudus</div>';
+  const unit={dots:'1 punkt = 1 elanik.',pies:'Ringi pindala vastab elanike arvule (väljas omavalitsused, sees asulad ja linnaosad).',
+    tri:'',share:'Valitud rühma osakaal 1 km ruudus.',div:'Gini-Simpsoni indeks 1 km ruudus (rahvus teadmata välja jäetud).'}[mode]||'';
+  $('ynote').textContent=mode==='change'?'±1–3 kõikumine hajaasustuses tuleneb <3 ruutude koondamisest 2026. a kaardil.':unit;
+  $('kpis').innerHTML=`<div class="kpi"><b>${fmt(T)}</b><span>${y===2021?'elanikku 2021 (loendus)':'elanikku 2026 (hinnang)'}</span></div>`+tot.map((v,i)=>`<div class="kpi"><b>${(v/T*100).toFixed(1).replace('.',',')}%</b><span><i style="background:${HEX[i]}"></i>${NAMES[i].toLowerCase()}</span></div>`).join('');
   draw();}
 function setMode(m){load.style.display='grid';load.textContent='Arvutan…';
-  setTimeout(async()=>{if(m==='change')await ensure26();mode=m;if(m==='pies'||m==='bars'){pieData(0);pieData(1);}
+  setTimeout(async()=>{if(m==='change')await ensure26();mode=m;if(m==='pies'){pieData(0);pieData(1);}
     if(m==='change'){if(grp===7||!$('grp').value)grp=7;}else if(grp===7)grp=1;fillGrp();setYear(m==='change'?2026:year);load.style.display='none';},30);}
-function fillGrp(){const opts=NAMES.map((n,i)=>[i,n]);if(mode==='change')opts.push([7,'Kõik elanikud']);$('grp').innerHTML=opts.map(([i,n])=>`<option value="${i}" ${i===grp?'selected':''}>${n}</option>`).join('');}
+function fillGrp(){const opts=NAMES.map((n,i)=>[i,n]);if(mode==='change')opts.push([7,'Kõik elanikud']);$('grp').innerHTML=opts.map(([i,n])=>`<option value="${i}" ${i===grp?'selected':''}>${n}</option>`).join('');const curOpt=opts.find(([i])=>i===grp);if(curOpt)$('grpLbl').textContent=curOpt[1];}
 $('dotsz').oninput=e=>{dotMul=+e.target.value;draw();};
-$('legT').onclick=()=>{const c=$('legend').classList.toggle('closed');$('legT').setAttribute('aria-expanded',!c);$('legArrow').textContent=c?'▸':'▾';};
-$('mode').onchange=e=>setMode(e.target.value);$('grp').onchange=e=>{grp=+e.target.value;setYear(year);};
-$('y21').onclick=()=>setYear(2021);$('y26').onclick=()=>{load.style.display='grid';load.textContent='Laen 2026. aasta andmeid…';setTimeout(async()=>{await ensure26();setYear(2026);if(mode==='pies'||mode==='bars'){pieData(0);pieData(1);}load.style.display='none';draw();},30);};
+$('legT').onclick=()=>{const c=$('legend').classList.toggle('closed');$('legT').setAttribute('aria-expanded',!c);};
+$('mode').onchange=e=>{$('modeLbl').textContent=e.target.selectedOptions[0].textContent;setMode(e.target.value);};$('grp').onchange=e=>{grp=+e.target.value;$('grpLbl').textContent=e.target.selectedOptions[0].textContent;setYear(year);};
+$('y21').onclick=()=>setYear(2021);$('y26').onclick=()=>{load.style.display='grid';load.textContent='Laen 2026. aasta hinnangut…';setTimeout(async()=>{await ensure26();setYear(2026);if(mode==='pies'){pieData(0);pieData(1);}load.style.display='none';draw();},30);};
 
 (async()=>{
   try{let bin;const pc=get('cells.json','c');const pd=get('dots.png','d','png');[cells,meta,bm]=await Promise.all([pc,get('meta.json','m'),get('basemap.json','b')]);bin=await pd;
